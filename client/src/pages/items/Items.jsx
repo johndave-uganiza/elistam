@@ -1,6 +1,6 @@
-import { useContext, useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import Toolbar from "../../components/common/Toolbar";
-import { ItemContext } from "../../context/ItemContext";
+import useItems from "../../hooks/useItems";
 import ItemModal from "../../components/items/ItemModal";
 import ItemTable from "../../components/items/ItemTable";
 import Swal from "sweetalert2";
@@ -8,7 +8,7 @@ import PageTitle from "../../components/common/PageTitle";
 
 function Items() {
   const { createItem, getItems, updateItem, deleteItem, isLoading } =
-    useContext(ItemContext);
+    useItems();
 
   const [items, setItems] = useState([]);
   const [searchInput, setSearchInput] = useState("");

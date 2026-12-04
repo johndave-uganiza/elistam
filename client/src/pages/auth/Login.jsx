@@ -1,14 +1,14 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import Background from "../../components/common/Background";
-import { useContext, useEffect } from "react";
-import { AuthContext } from "../../context/AuthContext";
+import { useEffect } from "react";
+import useAuth from "../../hooks/useAuth";
 
 function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const from = location.state?.from?.pathname;
 
-  const { login, isAuthenticated } = useContext(AuthContext);
+  const { login, isAuthenticated } = useAuth();
 
   useEffect(() => {
     if (isAuthenticated) {

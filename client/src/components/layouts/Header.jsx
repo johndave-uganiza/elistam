@@ -1,12 +1,11 @@
 import { NavLink, useNavigate } from "react-router-dom";
-import { useContext } from "react";
-import { AuthContext } from "../../context/AuthContext";
+import useAuth from "../../hooks/useAuth";
 import { ROUTES } from "../../utilities/constants";
 import "@/assets/css/layouts/header.css";
 
 function Header() {
   const navigate = useNavigate();
-  const { isAuthenticated, setIsAuthenticated } = useContext(AuthContext);
+  const { isAuthenticated, setIsAuthenticated } = useAuth();
 
   const handleLogout = () => {
     localStorage.removeItem("token");

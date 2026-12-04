@@ -1,5 +1,10 @@
 import { createContext, useState } from "react";
-import { API_BASE_URL } from "../config/api";
+import {
+  getItems as fetchItems,
+  createItem as createItemRequest,
+  updateItem as updateItemRequest,
+  deleteItem as deleteItemRequest,
+} from "../api/itemService";
 
 const ItemContext = createContext(null);
 
@@ -11,18 +16,7 @@ function ItemProvider({ children }) {
     setIsLoading(true);
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/item`, {
-        method: "GET",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-        },
-      });
-
-      if (response.ok) {
-        const result = await response.json();
-        return result.data;
-      }
+      return await fetchItems(token);
     } catch (error) {
       console.error("API error:", error);
     } finally {
@@ -34,15 +28,7 @@ function ItemProvider({ children }) {
     setIsLoading(true);
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/item`, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-        body: formData,
-      });
-
-      return await response.json();
+      return await createItemRequest(formData, token);
     } catch (error) {
       console.error("API error:", error);
     } finally {
@@ -54,15 +40,7 @@ function ItemProvider({ children }) {
     setIsLoading(true);
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/item/${id}`, {
-        method: "PUT",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-        body: updatedItem,
-      });
-
-      return await response.json();
+      return await updateItemRequest(id, updatedItem, token);
     } catch (error) {
       console.error("API error:", error);
     } finally {
@@ -72,14 +50,7 @@ function ItemProvider({ children }) {
 
   const deleteItem = async (id) => {
     try {
-      const response = await fetch(`${API_BASE_URL}/api/item/${id}`, {
-        method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
-
-      return await response.json();
+      return await deleteItemRequest(id, token);
     } catch (error) {
       console.error("DELETE error:", error);
     }

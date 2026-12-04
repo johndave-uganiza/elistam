@@ -1,5 +1,5 @@
 import { useState, createContext } from "react";
-import { API_BASE_URL } from "../config/api";
+import { login as loginRequest } from "../api/authService";
 
 const AuthContext = createContext(null);
 
@@ -20,18 +20,7 @@ function AuthProvider({ children }) {
 
   const login = async (credentials) => {
     try {
-      const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          email: credentials.email || "",
-          password: credentials.password || "",
-        }),
-      });
-
-      const { isSuccess, data } = await response.json();
+      const { isSuccess, data } = await loginRequest(credentials);
 
       if (isSuccess && data?.token) {
         const isAuthenticated = isTokenValid(data.token);

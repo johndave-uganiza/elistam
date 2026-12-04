@@ -1,5 +1,5 @@
 import { createContext, useState } from "react";
-import { API_BASE_URL } from "../config/api";
+import { getProducts as fetchProducts } from "../api/productService";
 
 const ProductContext = createContext(null);
 
@@ -10,11 +10,7 @@ function ProductProvider({ children }) {
     setIsLoading(true);
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/product`, {
-        method: "GET",
-      });
-
-      return await response.json();
+      return await fetchProducts();
     } catch (error) {
       console.error(error);
     } finally {

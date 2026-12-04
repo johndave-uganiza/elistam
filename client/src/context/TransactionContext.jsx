@@ -1,5 +1,9 @@
 import { createContext, useState } from "react";
-import { API_BASE_URL } from "../config/api";
+import {
+  getTransactions as fetchTransactions,
+  deleteTransaction as deleteTransactionRequest,
+  exportTransactions as fetchTransactionsExport,
+} from "../api/transactionService";
 
 const TransactionContext = createContext(null);
 
@@ -11,14 +15,7 @@ function TransactionProvider({ children }) {
     setIsLoading(true);
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/transaction`, {
-        method: "GET",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
-
-      const result = await response.json();
+      const result = await fetchTransactions(token);
       if (result?.isSuccess) return result;
     } catch (error) {
       console.error(error);
@@ -29,14 +26,7 @@ function TransactionProvider({ children }) {
 
   const deleteTransaction = async (id) => {
     try {
-      const response = await fetch(`${API_BASE_URL}/api/transaction/${id}`, {
-        method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
-
-      return await response.json();
+      return await deleteTransactionRequest(id, token);
     } catch (error) {
       console.error("DELETE error:", error);
     }
@@ -46,14 +36,7 @@ function TransactionProvider({ children }) {
     setIsLoading(true);
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/transaction/export`, {
-        method: "GET",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
-
-      const blob = await response.blob();
+      const blob = await fetchTransactionsExport(token);
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;

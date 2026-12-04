@@ -1,6 +1,5 @@
-import { useContext, useEffect, useState } from "react";
 import BarChart from "../../components/dashboard/BarChart";
-import { DashboardContext } from "../../context/DashboardContext";
+import useDashboard from "../../hooks/useDashboard";
 import helperFunctions from "@/utilities/helperFunctions";
 
 const stockAlertPresentations = {
@@ -41,45 +40,8 @@ function getStockAlertDetails(alert, label) {
 }
 
 function Dashboard() {
-  const [metrics, setMetrics] = useState({
-    revenue: 0,
-    cogs: 0,
-    grossProfit: 0,
-    netProfit: 0,
-    operatingExpenses: 0,
-    stockAmount: 0,
-  });
-  const [monthlyFinancials, setMonthlyFinancials] = useState([]);
-  const [stockAlerts, setStockAlerts] = useState([]);
-  const [year, setYear] = useState(new Date().getFullYear());
-
-  const { getDashboardMetrics, isLoading } = useContext(DashboardContext);
-
-  useEffect(() => {
-    const fetchDashboardMetrics = async () => {
-      try {
-        const response = await getDashboardMetrics();
-
-        const data = response?.data ?? response ?? {};
-
-        setMetrics({
-          revenue: Number(data.revenue) || 0,
-          cogs: Number(data.cogs) || 0,
-          grossProfit: Number(data.grossProfit) || 0,
-          netProfit: Number(data.netProfit) || 0,
-          operatingExpenses: Number(data.operatingExpenses) || 0,
-          stockAmount: Number(data.stockAmount) || 0,
-        });
-        setMonthlyFinancials(data.monthlyFinancials ?? []);
-        setStockAlerts(data.stockAlerts ?? []);
-        setYear(Number(data.year) || new Date().getFullYear());
-      } catch (error) {
-        console.error(error);
-      }
-    };
-
-    fetchDashboardMetrics();
-  }, [getDashboardMetrics]);
+  const { metrics, monthlyFinancials, stockAlerts, year, isLoading } =
+    useDashboard();
 
   const cards = [
     {

@@ -1,6 +1,5 @@
 import { useLocation, useNavigate } from "react-router-dom";
-import { useContext } from "react";
-import { AuthContext } from "../../context/AuthContext";
+import useAuth from "../../hooks/useAuth";
 import { IMAGE_PLACEHOLDER_URL } from "../../utilities/constants";
 import { API_BASE_URL } from "../../config/api";
 import helperFunctions from "../../utilities/helperFunctions";
@@ -8,7 +7,7 @@ import helperFunctions from "../../utilities/helperFunctions";
 function ProductCard({ product, onOrderProduct }) {
   const navigate = useNavigate();
   const location = useLocation();
-  const { isAuthenticated } = useContext(AuthContext);
+  const { isAuthenticated } = useAuth();
 
   const imageUrl =
     product.image?.substring(0, 6) === "images"

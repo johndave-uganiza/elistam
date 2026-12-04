@@ -1,5 +1,11 @@
 import { createContext, useState } from "react";
-import { API_BASE_URL } from "../config/api";
+import {
+  createOrder as createOrderRequest,
+  addOrderDetail as addOrderDetailRequest,
+  updateOrder as updateOrderRequest,
+  confirmOrder as confirmOrderRequest,
+  getOrder as fetchOrder,
+} from "../api/orderService";
 
 const OrderContext = createContext(null);
 
@@ -9,34 +15,9 @@ function OrderProvider({ children }) {
 
   const createOrder = async (orderDetail) => {
     setIsLoading(true);
-    const { itemId, name, description, price, quantity, image } = orderDetail;
 
     try {
-      const payload = {
-        date: null,
-        orderDetails: [
-          {
-            itemId: itemId,
-            name: name,
-            description: description,
-            price: price,
-            quantity: quantity,
-            image: image,
-          },
-        ],
-      };
-
-      const response = await fetch(`${API_BASE_URL}/api/order`, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-          // Accept: "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
-
-      return await response.json();
+      return await createOrderRequest(orderDetail, token);
     } catch (error) {
       console.error("An error occurred while creating the order:", error);
     } finally {
@@ -46,32 +27,9 @@ function OrderProvider({ children }) {
 
   const addOrderDetail = async (orderId, orderDetail) => {
     setIsLoading(true);
-    const { itemId, name, description, price, quantity, image } = orderDetail;
 
     try {
-      const payload = {
-        itemId: itemId,
-        name: name,
-        description: description,
-        price: price,
-        quantity: quantity,
-        image: image,
-      };
-
-      const response = await fetch(
-        `${API_BASE_URL}/api/order/${orderId}/details`,
-        {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
-            // Accept: "application/json",
-          },
-          body: JSON.stringify(payload),
-        },
-      );
-
-      return await response.json();
+      return await addOrderDetailRequest(orderId, orderDetail, token);
     } catch (error) {
       console.error("An error occurred while creating the order:", error);
     } finally {
@@ -83,18 +41,7 @@ function OrderProvider({ children }) {
     setIsLoading(true);
 
     try {
-      const payload = JSON.stringify(order);
-      const response = await fetch(`${API_BASE_URL}/api/order/${id}`, {
-        method: "PUT",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-        },
-        body: payload,
-      });
-
-      const result = await response.json();
-      return result;
+      return await updateOrderRequest(id, order, token);
     } catch (error) {
       console.error(error);
     } finally {
@@ -106,18 +53,7 @@ function OrderProvider({ children }) {
     setIsLoading(true);
 
     try {
-      const payload = JSON.stringify(paymentMethod);
-      const response = await fetch(`${API_BASE_URL}/api/order/${id}`, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-        },
-        body: payload,
-      });
-
-      const result = await response.json();
-      return result;
+      return await confirmOrderRequest(id, paymentMethod, token);
     } catch (error) {
       console.error(error);
     } finally {
@@ -129,15 +65,7 @@ function OrderProvider({ children }) {
     setIsLoading(true);
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/order`, {
-        method: "GET",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-        },
-      });
-      const result = await response.json();
-      return result;
+      return await fetchOrder(token);
     } catch (error) {
       console.error(error);
     } finally {

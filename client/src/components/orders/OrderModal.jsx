@@ -1,12 +1,12 @@
-import { useContext, useEffect, useState } from "react";
-import { OrderContext } from "../../context/OrderContext";
+import { useEffect, useState } from "react";
+import useOrders from "../../hooks/useOrders";
 import OrderTable from "./OrderTable";
 import Swal from "sweetalert2";
 import { PAYMENT_METHODS } from "../../utilities/constants";
 import helperFunctions from "../../utilities/helperFunctions";
 
 function OrderModal({ onClose, onSubmit }) {
-  const { getOrder, confirmOrder, isLoading } = useContext(OrderContext);
+  const { getOrder, confirmOrder, isLoading } = useOrders();
   const [order, setOrder] = useState(null);
   const [paymentMethod, setPaymentMethod] = useState("");
 

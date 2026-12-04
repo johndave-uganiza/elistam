@@ -1,10 +1,9 @@
 import { Navigate } from "react-router-dom";
 import { useLocation } from "react-router-dom";
-import { useContext } from "react";
-import { AuthContext } from "../context/AuthContext";
+import useAuth from "../hooks/useAuth";
 
 function ProtectedRoute({ children }) {
-  const { isAuthenticated } = useContext(AuthContext);
+  const { isAuthenticated } = useAuth();
   const location = useLocation();
 
   return isAuthenticated ? (

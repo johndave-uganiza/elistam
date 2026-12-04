@@ -1,13 +1,13 @@
-import { useContext, useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import TransactionTable from "../../components/transactions/TransactionTable";
 import Toolbar from "../../components/common/Toolbar";
-import { TransactionContext } from "../../context/TransactionContext";
+import useTransactions from "../../hooks/useTransactions";
 import PageTitle from "../../components/common/PageTitle";
 import Swal from "sweetalert2";
 
 function Transactions() {
   const { getTransactions, exportTransaction, deleteTransaction } =
-    useContext(TransactionContext);
+    useTransactions();
   const [transactions, setTransactions] = useState([]);
   const [searchInput, setSearchInput] = useState("");
 

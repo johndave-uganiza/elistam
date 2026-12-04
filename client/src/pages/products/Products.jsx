@@ -1,7 +1,7 @@
-import { useContext, useEffect, useMemo, useState } from "react";
-import { ProductContext } from "../../context/ProductContext";
+import { useEffect, useMemo, useState } from "react";
 import ProductCard from "../../components/products/ProductCard";
-import { OrderContext } from "../../context/OrderContext";
+import useProducts from "../../hooks/useProducts";
+import useOrders from "../../hooks/useOrders";
 import Toolbar from "../../components/common/Toolbar";
 import ProductModal from "../../components/products/ProductModal";
 import OrderModal from "../../components/orders/OrderModal";
@@ -9,8 +9,8 @@ import { toast } from "react-toastify";
 import PageTitle from "../../components/common/PageTitle";
 
 function Products() {
-  const { createOrder, addOrderDetail, getOrder } = useContext(OrderContext);
-  const { getProducts, isLoading } = useContext(ProductContext);
+  const { createOrder, addOrderDetail, getOrder } = useOrders();
+  const { getProducts, isLoading } = useProducts();
 
   const [products, setProducts] = useState([]);
   const [searchInput, setSearchInput] = useState("");

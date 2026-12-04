@@ -1,5 +1,5 @@
-import { useContext, useState } from "react";
-import { OrderContext } from "../../context/OrderContext";
+import { useState } from "react";
+import useOrders from "../../hooks/useOrders";
 import { IMAGE_PLACEHOLDER_URL } from "../../utilities/constants";
 import { API_BASE_URL } from "../../config/api";
 import OrderDetailModal from "./OrderDetailModal";
@@ -7,7 +7,7 @@ import helperFunctions from "../../utilities/helperFunctions";
 import { toast } from "react-toastify";
 
 function OrderTable({ order, setOrder }) {
-  const { getOrder, updateOrder } = useContext(OrderContext);
+  const { getOrder, updateOrder } = useOrders();
 
   const [showModal, setShowModal] = useState(false);
   const [isUpdating, setIsUpdating] = useState(false);
