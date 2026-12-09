@@ -3,8 +3,10 @@ import { useLocation } from "react-router-dom";
 import useAuth from "../hooks/useAuth";
 
 function ProtectedRoute({ children }) {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, isAuthLoading } = useAuth();
   const location = useLocation();
+
+  if (isAuthLoading) return null;
 
   return isAuthenticated ? (
     children

@@ -93,14 +93,16 @@ namespace eListam.Application.Services.Implementations
             var user = await _userManager.FindByEmailAsync(req.Email);
 
             if (user == null)
-                return result.Success(message: $"{req.Email} does not exist!");
+                return result.Failure(
+                    message: "Invalid email or password!",
+                    failureType: FailureType.Validation);
             
 
             // Check if password is valid
             bool isPasswordValid = await _userManager.CheckPasswordAsync(user, req.Password);
             if (!isPasswordValid)
                 return result.Failure(
-                    message: "Invalid Password!",
+                    message: "Invalid email or password!",
                     failureType: FailureType.Validation);
 
             var jwtSecurityTokenHandler = new JwtSecurityTokenHandler();

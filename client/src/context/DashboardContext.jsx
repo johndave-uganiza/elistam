@@ -4,17 +4,16 @@ import { getDashboardMetrics as fetchDashboardMetrics } from "../api/dashboardSe
 const DashboardContext = createContext(null);
 
 function DashboardProvider({ children }) {
-  const token = localStorage.getItem("token");
   const [isLoading, setIsLoading] = useState(false);
 
   const getDashboardMetrics = useCallback(async () => {
     setIsLoading(true);
     try {
-      return await fetchDashboardMetrics(token);
+      return await fetchDashboardMetrics();
     } finally {
       setIsLoading(false);
     }
-  }, [token]);
+  }, []);
 
   return (
     <DashboardContext.Provider value={{ getDashboardMetrics, isLoading }}>

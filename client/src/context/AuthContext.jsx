@@ -1,43 +1,50 @@
-import { useState, createContext } from "react";
-import { login as loginRequest } from "../api/authService";
+import { useState, createContext, useEffect } from "react";
+import {
+  getSession,
+  login as loginRequest,
+  logout as logoutRequest,
+} from "../api/authService";
 
 const AuthContext = createContext(null);
 
 function AuthProvider({ children }) {
-  const isTokenValid = (token) => {
-    try {
-      const payload = JSON.parse(atob(token.split(".")[1]));
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isAuthLoading, setIsAuthLoading] = useState(true);
 
-      return payload?.exp * 1000 > Date.now();
-    } catch {
-      return false;
-    }
-  };
+  useEffect(() => {
+    let isMounted = true;
 
-  const [isAuthenticated, setIsAuthenticated] = useState(() => {
-    return isTokenValid(localStorage.getItem("token"));
-  });
+    getSession()
+      .then((authenticated) => {
+        if (isMounted) setIsAuthenticated(authenticated);
+      })
+      .catch((error) => {
+        console.error("Session restore failed:", error);
+        if (isMounted) setIsAuthenticated(false);
+      })
+      .finally(() => {
+        if (isMounted) setIsAuthLoading(false);
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const login = async (credentials) => {
-    try {
-      const { isSuccess, data } = await loginRequest(credentials);
+    const { isSuccess } = await loginRequest(credentials);
+    setIsAuthenticated(isSuccess);
+    return isSuccess;
+  };
 
-      if (isSuccess && data?.token) {
-        const isAuthenticated = isTokenValid(data.token);
-
-        if (isAuthenticated) {
-          localStorage.setItem("token", data.token);
-          setIsAuthenticated(isAuthenticated);
-        }
-      }
-    } catch (error) {
-      console.error("API error:", error);
-    }
+  const logout = async () => {
+    await logoutRequest();
+    setIsAuthenticated(false);
   };
 
   return (
     <AuthContext.Provider
-      value={{ login, isAuthenticated, setIsAuthenticated }}
+      value={{ login, logout, isAuthenticated, isAuthLoading }}
     >
       {children}
     </AuthContext.Provider>

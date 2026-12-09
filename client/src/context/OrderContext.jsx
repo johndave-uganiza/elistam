@@ -10,14 +10,13 @@ import {
 const OrderContext = createContext(null);
 
 function OrderProvider({ children }) {
-  const token = localStorage.getItem("token");
   const [isLoading, setIsLoading] = useState(false);
 
   const createOrder = async (orderDetail) => {
     setIsLoading(true);
 
     try {
-      return await createOrderRequest(orderDetail, token);
+      return await createOrderRequest(orderDetail);
     } catch (error) {
       console.error("An error occurred while creating the order:", error);
     } finally {
@@ -29,7 +28,7 @@ function OrderProvider({ children }) {
     setIsLoading(true);
 
     try {
-      return await addOrderDetailRequest(orderId, orderDetail, token);
+      return await addOrderDetailRequest(orderId, orderDetail);
     } catch (error) {
       console.error("An error occurred while creating the order:", error);
     } finally {
@@ -41,7 +40,7 @@ function OrderProvider({ children }) {
     setIsLoading(true);
 
     try {
-      return await updateOrderRequest(id, order, token);
+      return await updateOrderRequest(id, order);
     } catch (error) {
       console.error(error);
     } finally {
@@ -53,7 +52,7 @@ function OrderProvider({ children }) {
     setIsLoading(true);
 
     try {
-      return await confirmOrderRequest(id, paymentMethod, token);
+      return await confirmOrderRequest(id, paymentMethod);
     } catch (error) {
       console.error(error);
     } finally {
@@ -65,7 +64,7 @@ function OrderProvider({ children }) {
     setIsLoading(true);
 
     try {
-      return await fetchOrder(token);
+      return await fetchOrder();
     } catch (error) {
       console.error(error);
     } finally {

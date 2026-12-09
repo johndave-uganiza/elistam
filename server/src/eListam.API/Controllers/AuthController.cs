@@ -1,5 +1,6 @@
 ﻿using eListam.Application.DTOs.Auth;
 using eListam.Application.Services.Interfaces.Auth;
+using eListam.API.Constants;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -37,15 +38,47 @@ namespace eListamAPI.Controllers
         public async Task<IActionResult> LoginAsync([FromBody] LoginRequest request)
         {
             var result = await _authService.LoginAsync(request);
+
+            if (result.IsSuccess && !string.IsNullOrEmpty(result.Data?.Token))
+            {
+                Response.Headers.CacheControl = "no-store";
+                Response.Cookies.Append(Auth.CookieName, result.Data.Token, new CookieOptions
+                {
+                    HttpOnly = true,
+                    Secure = true,
+                    SameSite = SameSiteMode.None,
+                    Path = "/api",
+                    Expires = DateTimeOffset.UtcNow.AddHours(1)
+                });
+                result.Data = null;
+            }
+
             return this.GetObjectResult(result);
         }
         #endregion
 
+        [HttpGet("session")]
+        public IActionResult Session()
+        {
+            return Ok(new
+            {
+                isAuthenticated = User.Identity?.IsAuthenticated == true
+            });
+        }
+
         #region LogoutAsync
+        [AllowAnonymous]
         [HttpPost("logout")]
         public async Task<IActionResult> LogoutAsync()
         {
             var result = await _authService.LogoutAsync();
+            Response.Cookies.Delete(Auth.CookieName, new CookieOptions
+            {
+                HttpOnly = true,
+                Secure = true,
+                SameSite = SameSiteMode.None,
+                Path = "/api"
+            });
             return this.GetObjectResult(result);
         }
         #endregion

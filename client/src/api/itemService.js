@@ -1,13 +1,12 @@
 import fetchApi from "./apiClient";
 import API_ENDPOINTS from "./apiEndpoints";
 
-async function getItems(token) {
+async function getItems() {
   const response = await fetchApi(API_ENDPOINTS.ITEMS, {
     method: "GET",
     headers: {
       "Content-Type": "application/json",
     },
-    token,
   });
 
   if (response.ok) {
@@ -16,30 +15,27 @@ async function getItems(token) {
   }
 }
 
-async function createItem(formData, token) {
+async function createItem(formData) {
   const response = await fetchApi(API_ENDPOINTS.ITEMS, {
     method: "POST",
     body: formData,
-    token,
   });
 
   return await response.json();
 }
 
-async function updateItem(id, updatedItem, token) {
+async function updateItem(id, updatedItem) {
   const response = await fetchApi(API_ENDPOINTS.ITEM_BY_ID(id), {
     method: "PUT",
     body: updatedItem,
-    token,
   });
 
   return await response.json();
 }
 
-async function deleteItem(id, token) {
+async function deleteItem(id) {
   const response = await fetchApi(API_ENDPOINTS.ITEM_BY_ID(id), {
     method: "DELETE",
-    token,
   });
 
   return await response.json();

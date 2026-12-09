@@ -1,10 +1,9 @@
 import fetchApi from "./apiClient";
 import API_ENDPOINTS from "./apiEndpoints";
 
-async function getDashboardMetrics(token) {
+async function getDashboardMetrics() {
   const response = await fetchApi(API_ENDPOINTS.DASHBOARD, {
     method: "GET",
-    token,
   });
 
   if (!response.ok) {

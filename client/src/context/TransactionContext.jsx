@@ -8,14 +8,13 @@ import {
 const TransactionContext = createContext(null);
 
 function TransactionProvider({ children }) {
-  const token = localStorage.getItem("token");
   const [isLoading, setIsLoading] = useState(false);
 
   const getTransactions = async () => {
     setIsLoading(true);
 
     try {
-      const result = await fetchTransactions(token);
+      const result = await fetchTransactions();
       if (result?.isSuccess) return result;
     } catch (error) {
       console.error(error);
@@ -26,7 +25,7 @@ function TransactionProvider({ children }) {
 
   const deleteTransaction = async (id) => {
     try {
-      return await deleteTransactionRequest(id, token);
+      return await deleteTransactionRequest(id);
     } catch (error) {
       console.error("DELETE error:", error);
     }
@@ -36,7 +35,7 @@ function TransactionProvider({ children }) {
     setIsLoading(true);
 
     try {
-      const blob = await fetchTransactionsExport(token);
+      const blob = await fetchTransactionsExport();
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;

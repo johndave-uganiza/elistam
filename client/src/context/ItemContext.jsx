@@ -9,14 +9,13 @@ import {
 const ItemContext = createContext(null);
 
 function ItemProvider({ children }) {
-  const token = localStorage.getItem("token");
   const [isLoading, setIsLoading] = useState(true);
 
   const getItems = async () => {
     setIsLoading(true);
 
     try {
-      return await fetchItems(token);
+      return await fetchItems();
     } catch (error) {
       console.error("API error:", error);
     } finally {
@@ -28,7 +27,7 @@ function ItemProvider({ children }) {
     setIsLoading(true);
 
     try {
-      return await createItemRequest(formData, token);
+      return await createItemRequest(formData);
     } catch (error) {
       console.error("API error:", error);
     } finally {
@@ -40,7 +39,7 @@ function ItemProvider({ children }) {
     setIsLoading(true);
 
     try {
-      return await updateItemRequest(id, updatedItem, token);
+      return await updateItemRequest(id, updatedItem);
     } catch (error) {
       console.error("API error:", error);
     } finally {
@@ -50,7 +49,7 @@ function ItemProvider({ children }) {
 
   const deleteItem = async (id) => {
     try {
-      return await deleteItemRequest(id, token);
+      return await deleteItemRequest(id);
     } catch (error) {
       console.error("DELETE error:", error);
     }

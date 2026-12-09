@@ -1,7 +1,7 @@
 import fetchApi from "./apiClient";
 import API_ENDPOINTS from "./apiEndpoints";
 
-async function createOrder(orderDetail, token) {
+async function createOrder(orderDetail) {
   const { itemId, name, description, price, quantity, image } = orderDetail;
   const payload = {
     date: null,
@@ -22,13 +22,12 @@ async function createOrder(orderDetail, token) {
       "Content-Type": "application/json",
     },
     body: JSON.stringify(payload),
-    token,
   });
 
   return await response.json();
 }
 
-async function addOrderDetail(orderId, orderDetail, token) {
+async function addOrderDetail(orderId, orderDetail) {
   const { itemId, name, description, price, quantity, image } = orderDetail;
   const payload = {
     itemId,
@@ -44,45 +43,41 @@ async function addOrderDetail(orderId, orderDetail, token) {
       "Content-Type": "application/json",
     },
     body: JSON.stringify(payload),
-    token,
   });
 
   return await response.json();
 }
 
-async function updateOrder(id, order, token) {
+async function updateOrder(id, order) {
   const response = await fetchApi(API_ENDPOINTS.ORDER_BY_ID(id), {
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
     },
     body: JSON.stringify(order),
-    token,
   });
 
   return await response.json();
 }
 
-async function confirmOrder(id, paymentMethod, token) {
+async function confirmOrder(id, paymentMethod) {
   const response = await fetchApi(API_ENDPOINTS.ORDER_BY_ID(id), {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
     },
     body: JSON.stringify(paymentMethod),
-    token,
   });
 
   return await response.json();
 }
 
-async function getOrder(token) {
+async function getOrder() {
   const response = await fetchApi(API_ENDPOINTS.ORDERS, {
     method: "GET",
     headers: {
       "Content-Type": "application/json",
     },
-    token,
   });
 
   return await response.json();

@@ -1,14 +1,12 @@
-function fetchApi(endpoint, { token, ...options } = {}) {
-  const requestOptions = { ...options };
-
-  if (token !== undefined) {
-    requestOptions.headers = {
+function fetchApi(endpoint, options = {}) {
+  return fetch(endpoint, {
+    ...options,
+    credentials: "include",
+    headers: {
       ...options.headers,
-      Authorization: `Bearer ${token}`,
-    };
-  }
-
-  return fetch(endpoint, requestOptions);
+      "X-Requested-With": "XMLHttpRequest",
+    },
+  });
 }
 
 export default fetchApi;

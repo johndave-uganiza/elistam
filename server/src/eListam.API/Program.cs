@@ -1,5 +1,6 @@
 
 using eListam.API.Middlewares;
+using eListam.API.Constants;
 using eListam.Application;
 using eListam.Infrastructure;
 using eListam.Infrastructure.Persistence.Data;
@@ -8,6 +9,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.Authorization;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Net.Http.Headers;
 using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
 using System.Text;
@@ -30,9 +32,16 @@ builder.Services.AddControllers(options =>
 // Configure CORS policy
 builder.Services.AddCors(options =>
 {
+    var allowedOrigins = builder.Configuration
+        .GetSection("Cors:AllowedOrigins")
+        .Get<string[]>() ?? [];
+
     options.AddPolicy("CorsPolicy", policy =>
     {
-        policy.WithOrigins("http://localhost:5173" /* Add frontend domain here) */).AllowAnyHeader().AllowAnyMethod();
+        policy.WithOrigins(allowedOrigins)
+            .WithHeaders(HeaderNames.ContentType, Auth.AjaxRequestHeaderName)
+            .AllowAnyMethod()
+            .AllowCredentials();
     });
 });
 
@@ -55,6 +64,16 @@ builder.Services.AddAuthentication(u =>
         ValidateIssuer = false,
         ValidateAudience = false,
         ValidateLifetime = true,
+    };
+    u.Events = new JwtBearerEvents
+    {
+        OnMessageReceived = context =>
+        {
+            if (context.Request.Headers[Auth.AjaxRequestHeaderName] == "XMLHttpRequest")
+                context.Token = context.Request.Cookies[Auth.CookieName];
+
+            return Task.CompletedTask;
+        }
     };
 });
 
