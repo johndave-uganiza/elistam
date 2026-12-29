@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Background from "../../components/common/Background";
-import Attribution from "../../components/common/Attribution";
 import "@/assets/css/pages/Home.css";
+import { CONTACT_EMAIL, ROUTES } from "@/utilities/constants";
+import useAuth from "../../hooks/useAuth";
+
+const GMAIL_COMPOSE_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT_EMAIL)}&su=${encodeURIComponent("eListam inquiry")}`;
 
 function Home() {
   const [showScrollToTop, setShowScrollToTop] = useState(false);
-  const [contactEmail, setContactEmail] = useState("");
-  const [contactMessage, setContactMessage] = useState("");
-  const [contactStatus, setContactStatus] = useState("");
+  const { isAuthenticated } = useAuth();
 
   useEffect(() => {
     const elements = document.querySelectorAll(".reveal-on-scroll");
@@ -71,14 +72,6 @@ function Home() {
     document.getElementById("contact")?.scrollIntoView();
   }
 
-  function handleContactSubmit(event) {
-    event.preventDefault();
-    setContactMessage("");
-    setContactStatus(
-      "Message cleared. Message delivery is not connected yet.",
-    );
-  }
-
   return (
     <>
       {/* Hero Section */}
@@ -123,16 +116,26 @@ function Home() {
                       />
                     </a>
 
-                    <Link
-                      to="/login"
-                      className="btn hero-btn hero-btn-secondary"
-                    >
-                      <i
-                        className="bi bi-box-arrow-in-right"
-                        aria-hidden="true"
-                      />
-                      <span>Login</span>
-                    </Link>
+                    {isAuthenticated ? (
+                      <Link
+                        to={ROUTES.DASHBOARD}
+                        className="btn hero-btn hero-btn-secondary"
+                      >
+                        <i className="bi bi-grid-1x2-fill" aria-hidden="true" />
+                        <span>Dashboard</span>
+                      </Link>
+                    ) : (
+                      <Link
+                        to={ROUTES.LOGIN}
+                        className="btn hero-btn hero-btn-secondary"
+                      >
+                        <i
+                          className="bi bi-box-arrow-in-right"
+                          aria-hidden="true"
+                        />
+                        <span>Login</span>
+                      </Link>
+                    )}
 
                     {/* <a
                       href="/register"
@@ -142,8 +145,6 @@ function Home() {
                       <span>Register</span>
                     </a> */}
                   </div>
-
-                  <Attribution variant="hero" />
                 </div>
               </div>
             </div>
@@ -245,12 +246,10 @@ function Home() {
               <div className="col-12 col-sm-6 col-md-4">
                 <div className="h-100 p-4 tech-card reveal-on-scroll stagger-1">
                   <div className="tech-logo-wrapper mb-3">
-                    <img
-                      src="https://upload.wikimedia.org/wikipedia/commons/3/30/React_Logo_SVG.svg"
-                      alt="React logo"
-                      className="tech-logo"
-                      loading="lazy"
-                    />
+                    <i
+                      className="bi bi-filetype-jsx tech-logo"
+                      aria-hidden="true"
+                    ></i>
                   </div>
 
                   <h4 className="fw-bold mb-2">React.js</h4>
@@ -266,12 +265,10 @@ function Home() {
               <div className="col-12 col-sm-6 col-md-4">
                 <div className="h-100 p-4 tech-card reveal-on-scroll stagger-2">
                   <div className="tech-logo-wrapper mb-3">
-                    <img
-                      src="https://upload.wikimedia.org/wikipedia/commons/e/ee/.NET_Core_Logo.svg"
-                      alt=".NET Core logo"
-                      className="tech-logo"
-                      loading="lazy"
-                    />
+                    <i
+                      className="bi bi-filetype-cs tech-logo"
+                      aria-hidden="true"
+                    ></i>
                   </div>
 
                   <h4 className="fw-bold mb-2">.NET Core</h4>
@@ -286,13 +283,11 @@ function Home() {
               {/* SQL Server */}
               <div className="col-12 col-sm-6 col-md-4">
                 <div className="h-100 p-4 tech-card reveal-on-scroll stagger-3">
-                  <div className="tech-logo-wrapper sql-logo-wrapper mb-3">
-                    <img
-                      src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/microsoft-sql-server.svg"
-                      alt="Microsoft SQL Server logo"
-                      className="tech-logo"
-                      loading="lazy"
-                    />
+                  <div className="tech-logo-wrapper mb-3">
+                    <i
+                      className="bi bi-database tech-logo"
+                      aria-hidden="true"
+                    ></i>
                   </div>
 
                   <h4 className="fw-bold mb-2">Microsoft SQL Server</h4>
@@ -315,57 +310,41 @@ function Home() {
             <h2 className="display-6 fw-bold mb-3">Contact the eListam Team</h2>
             <p className="contact-description mx-auto mb-4">
               Have a question, suggestion, or interested in the project? Reach
-              out by sending a message.
+              out by sending us an email.
             </p>
-            <form className="contact-form mx-auto" onSubmit={handleContactSubmit}>
-              <div className="mb-3 text-start">
-                <label htmlFor="contact-email" className="form-label fw-semibold">
-                  Your email
-                </label>
-                <input
-                  type="email"
-                  id="contact-email"
-                  name="email"
-                  className="form-control"
-                  autoComplete="email"
-                  placeholder="you@example.com"
-                  value={contactEmail}
-                  onChange={(event) => {
-                    setContactEmail(event.target.value);
-                    setContactStatus("");
-                  }}
-                  required
+            <a
+              href={GMAIL_COMPOSE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn contact-button"
+            >
+              <svg
+                className="gmail-logo"
+                viewBox="52 42 88 66"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  fill="#4285f4"
+                  d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"
                 />
-              </div>
-              <div className="mb-3 text-start">
-                <label
-                  htmlFor="contact-message"
-                  className="form-label fw-semibold"
-                >
-                  Message
-                </label>
-                <textarea
-                  id="contact-message"
-                  name="message"
-                  className="form-control contact-message"
-                  placeholder="Write your message..."
-                  value={contactMessage}
-                  onChange={(event) => {
-                    setContactMessage(event.target.value);
-                    setContactStatus("");
-                  }}
-                  rows="5"
-                  required
+                <path
+                  fill="#34a853"
+                  d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"
                 />
-              </div>
-              <button type="submit" className="btn contact-button">
-                <i className="bi bi-send me-2" aria-hidden="true" />
-                Send message
-              </button>
-              <p className="contact-status mt-3 mb-0" role="status">
-                {contactStatus}
-              </p>
-            </form>
+                <path
+                  fill="#fbbc04"
+                  d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"
+                />
+                <path fill="#ea4335" d="M72 74V48l24 18 24-18v26L96 92" />
+                <path
+                  fill="#c5221f"
+                  d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"
+                />
+              </svg>
+              <span className="m-1">Send us an Email</span>
+            </a>
+            <p className="contact-address mt-3 mb-0">{CONTACT_EMAIL}</p>
           </div>
         </div>
       </section>

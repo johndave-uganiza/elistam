@@ -486,25 +486,13 @@ html {
 .tech-logo {
     display: block;
 
-    width: 60px;
-    height: 60px;
-
-    object-fit: contain;
+    font-size: 52px;
+    line-height: 1;
+    color: #fff;
 
     transition:
         transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
         filter 0.4s ease;
-}
-
-.sql-logo-wrapper {
-    border-radius: 50%;
-    background-color: #fff;
-}
-
-.sql-logo-wrapper .tech-logo {
-    padding: 8px;
-    width: 60px;
-    height: 60px;
 }
 
 .tech-card:hover .tech-logo-wrapper {
@@ -549,56 +537,42 @@ html {
     line-height: 1.8;
 }
 
-.contact-form {
-    max-width: 680px;
-}
-
-.contact-form .form-label {
-    color: #334155;
-}
-
-.contact-form .form-control {
-    border-color: #cbd5e1;
-    border-radius: 10px;
-    background-color: rgba(255, 255, 255, 0.9);
-}
-
-.contact-form .form-control:focus {
-    border-color: #059669;
-    box-shadow: 0 0 0 0.2rem rgba(5, 150, 105, 0.16);
-}
-
-.contact-message {
-    min-height: 140px;
-    resize: vertical;
-}
-
-.contact-status {
-    min-height: 1.5em;
-    color: #64748b;
-    font-size: 0.875rem;
-}
-
 .contact-button {
-    padding: 0.8rem 1.25rem;
-    border: 1px solid #047857;
-    border-radius: 12px;
-    background-color: #047857;
-    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.8rem 1.4rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    background-color: #fff;
+    color: #1e293b;
     font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
     transition:
         transform 0.3s ease,
-        background-color 0.3s ease,
+        border-color 0.3s ease,
         box-shadow 0.3s ease;
 }
 
 .contact-button:hover,
 .contact-button:focus-visible {
     transform: translateY(-2px);
-    background-color: #065f46;
-    border-color: #065f46;
-    color: #fff;
-    box-shadow: 0 8px 20px rgba(4, 120, 87, 0.2);
+    border-color: #ea4335;
+    color: #1e293b;
+    box-shadow: 0 8px 20px rgba(234, 67, 53, 0.16);
+}
+
+.gmail-logo {
+    width: 28px;
+    height: auto;
+    flex-shrink: 0;
+}
+
+.contact-address {
+    color: #64748b;
+    font-size: 0.875rem;
+    word-break: break-all;
 }
 
 .contact-button:focus-visible,

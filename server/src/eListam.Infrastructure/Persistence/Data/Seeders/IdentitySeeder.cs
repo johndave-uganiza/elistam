@@ -32,15 +32,7 @@ namespace eListam.Infrastructure.Persistence.Data.Seeders
                  Role.Admin
                 );
 
-            var demoUser = new UserData(
-                _config["SeedUsers:DemoUserName"]!,
-                 _config["SeedUsers:DemoEmail"]!,
-                 _config["SeedUsers:DemoPassword"]!,
-                 Role.User
-                );
-
             await CreateUserAsync(adminUser);
-            await CreateUserAsync(demoUser);
         }
         #endregion
 

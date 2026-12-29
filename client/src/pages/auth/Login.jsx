@@ -157,11 +157,6 @@ function LoginPage() {
                     Login
                   </button>
                 </form>
-
-                {/* Footer */}
-                <div className="text-center mt-3">
-                  <small className="text-secondary">Demo eListam account</small>
-                </div>
               </div>
             </div>
           </div>

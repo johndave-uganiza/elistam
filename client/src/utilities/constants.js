@@ -1,4 +1,6 @@
-export const IMAGE_PLACEHOLDER_URL = "https://placehold.co/600x400";
+import placeholderImage from "@/assets/images/placeholder.svg";
+
+export const IMAGE_PLACEHOLDER_URL = placeholderImage;
 
 export const ROUTES = {
     HOME: "/",
@@ -15,7 +17,7 @@ export const PAYMENT_METHODS = [
         icon: "bi-cash-stack",
     },
     {
-        value: "Stripe",
+        value: "eCash",
         icon: "bi-credit-card",
     },
     {
@@ -23,3 +25,6 @@ export const PAYMENT_METHODS = [
         icon: "bi-wallet2",
     },
 ];
+
+// Address used by the "Contact the eListam Team" section on the home page.
+export const CONTACT_EMAIL = "your-email@gmail.com";

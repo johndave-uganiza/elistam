@@ -5,7 +5,7 @@ function Background({ children }) {
     <div
       className="d-flex flex-fill"
       style={{
-        backgroundImage: `url(${hero})`,
+        backgroundImage: `linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)), url(${hero})`,
         backgroundSize: "100% 100%",
         backgroundPosition: "center",
       }}

@@ -7,7 +7,7 @@ namespace eListam.Domain.Constants
     public enum PaymentMethod
     {
         Cash,
-        Stripe,
+        ECash,
         PayLater
     }
 
@@ -18,7 +18,7 @@ namespace eListam.Domain.Constants
             return method switch
             {
                 PaymentMethod.Cash => "Cash",
-                PaymentMethod.Stripe => "Stripe",
+                PaymentMethod.ECash => "eCash",
                 PaymentMethod.PayLater => "PayLater",
                 _ => throw new ArgumentOutOfRangeException(nameof(method))
             };

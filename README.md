@@ -23,9 +23,6 @@ eListam is a Point Of Sale (POS) web application developed using React.js, Boots
    $env:SeedUsers__AdminUserName = "admin"
    $env:SeedUsers__AdminEmail = "admin@example.com"
    $env:SeedUsers__AdminPassword = "Admin123!"
-   $env:SeedUsers__DemoUserName = "demo"
-   $env:SeedUsers__DemoEmail = "demo@example.com"
-   $env:SeedUsers__DemoPassword = "Demo123!"
    ```
 
 3. **Install the EF Core command-line tool** if you do not already have it:
@@ -66,7 +63,7 @@ eListam is a Point Of Sale (POS) web application developed using React.js, Boots
    dotnet run --project server\src\eListam.API\eListam.API.csproj --launch-profile https
    ```
 
-   The API listens at `https://localhost:7020`. Open `https://localhost:7020/scalar/v1` for the Scalar API reference. On first startup, the API seeds the admin and demo accounts configured above, along with sample products, if it can connect to the database. Leave this terminal running.
+   The API listens at `https://localhost:7020`. Open `https://localhost:7020/scalar/v1` for the Scalar API reference. On first startup, the API seeds the admin account configured above, along with sample products, if it can connect to the database. Leave this terminal running.
 
 8. **Install and start the client.** Open a second PowerShell window at the repository root and run:
 
@@ -80,19 +77,7 @@ eListam is a Point Of Sale (POS) web application developed using React.js, Boots
 
 ---
 
-## Progress
-
-- [Ongoing API integration and Front-End improvements](https://github.com/johndave-uganiza/elistam/tree/main-api-integration-feature)
-
----
-
 ## Pages
-
-<p align="center">
-  <img alt="eListam home page" src="client/public/screenshots/Home.png" />
-  <br>
-  <em>Home</em>
-</p>
 
 <p align="center">
   <img alt="eListam dashboard" src="client/public/screenshots/Dashboard.png" />
